@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Web Action Recorder</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <h1>Web Action Recorder</h1>
+    </div>
+    <span id="status-badge" class="badge badge-idle">Sẵn sàng</span>
+  </header>
+
+  <div id="error-banner" class="error-banner hidden">
+    <span id="error-text"></span>
+    <button id="clear-error-btn" type="button" class="btn-icon" title="Đóng">✕</button>
+  </div>
+
+  <!-- Record Section -->
+  <section class="card">
+    <div class="section-header">
+      <h2>Ghi thao tác</h2>
+      <span id="record-count" class="muted">0 bước</span>
+    </div>
+    <div class="btn-row">
+      <button id="start-record-btn" type="button" class="btn btn-primary">● Bắt đầu ghi</button>
+      <button id="stop-record-btn" type="button" class="btn btn-danger hidden">■ Dừng ghi</button>
+    </div>
+    <div id="save-flow-box" class="save-box hidden">
+      <label for="flow-name-input">Đặt tên kịch bản vừa ghi:</label>
+      <div class="input-row">
+        <input id="flow-name-input" type="text" maxlength="100" placeholder="Ví dụ: Đăng nhập hệ thống" />
+        <button id="confirm-save-btn" type="button" class="btn btn-success">Lưu</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Replay Section -->
+  <section class="card">
+    <div class="section-header">
+      <h2>Phát lại kịch bản</h2>
+      <span id="replay-progress" class="muted"></span>
+    </div>
+
+    <label for="flow-select">Chọn kịch bản:</label>
+    <select id="flow-select"></select>
+
+    <div class="mode-group">
+      <label class="radio-pill">
+        <input type="radio" name="replay-mode" value="once" checked />
+        <span>1 lần</span>
+      </label>
+      <label class="radio-pill">
+        <input type="radio" name="replay-mode" value="count" />
+        <span>Lặp N lần</span>
+      </label>
+      <label class="radio-pill">
+        <input type="radio" name="replay-mode" value="infinite" />
+        <span>Lặp vô hạn</span>
+      </label>
+    </div>
+
+    <div id="loop-options" class="loop-options hidden">
+      <div id="repeat-count-wrap" class="field">
+        <label for="repeat-count-input">Số lần lặp</label>
+        <input id="repeat-count-input" type="number" min="1" step="1" value="3" />
+      </div>
+      <div class="field">
+        <label for="loop-delay-input">Nghỉ giữa vòng (ms)</label>
+        <input id="loop-delay-input" type="number" min="0" step="100" value="1000" />
+      </div>
+    </div>
+
+    <div class="btn-row" style="margin-top: 10px;">
+      <button id="start-replay-btn" type="button" class="btn btn-success">▶ Phát lại</button>
+      <button id="stop-replay-btn" type="button" class="btn btn-danger hidden">■ Dừng phát</button>
+    </div>
+  </section>
+
+  <!-- Saved Flows Management (US3) -->
+  <section class="card">
+    <div class="section-header">
+      <h2>Kịch bản đã lưu</h2>
+      <span id="flows-total" class="muted">0</span>
+    </div>
+    <ul id="flows-list" class="flows-list"></ul>
+  </section>
+
+  <!-- Flow Detail / Step Editor Modal-like Drawer -->
+  <section id="flow-editor" class="card hidden">
+    <div class="section-header">
+      <h2>Chi tiết kịch bản</h2>
+      <button id="close-editor-btn" type="button" class="btn-icon" title="Đóng">✕</button>
+    </div>
+    <label for="edit-flow-name">Tên kịch bản:</label>
+    <input id="edit-flow-name" type="text" maxlength="100" />
+    <ul id="steps-list" class="steps-list"></ul>
+    <div class="btn-row" style="margin-top: 10px;">
+      <button id="save-editor-btn" type="button" class="btn btn-primary">Lưu thay đổi</button>
+    </div>
+  </section>
+
+  <script src="../shared/constants.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Web Action Recorder - Test Fixture</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 16px; line-height: 1.5; color: #1e293b; }
+    .card { border: 1px solid #cbd5e1; border-radius: 10px; padding: 20px; margin-bottom: 24px; background: #f8fafc; }
+    label { display: block; margin-top: 12px; font-weight: 600; }
+    input, select, button { margin-top: 6px; padding: 8px 12px; font-size: 14px; border-radius: 6px; border: 1px solid #94a3b8; }
+    button { background: #2563eb; color: #fff; border: none; cursor: pointer; margin-right: 8px; }
+    button:hover { background: #1d4ed8; }
+    #log { background: #0f172a; color: #e2e8f0; padding: 12px; border-radius: 8px; min-height: 80px; font-family: monospace; white-space: pre-wrap; }
+    .spacer { height: 700px; display: flex; align-items: flex-end; color: #64748b; }
+  </style>
+</head>
+<body>
+  <h1>Trang kiểm thử Web Action Recorder</h1>
+
+  <div class="card">
+    <h2>Biểu mẫu thao tác</h2>
+    <label for="username">Tên người dùng</label>
+    <input id="username" name="username" data-testid="username-input" type="text" placeholder="Nhập tên..." />
+
+    <label for="role">Vai trò</label>
+    <select id="role" name="role" data-testid="role-select">
+      <option value="">-- Chọn vai trò --</option>
+      <option value="tester">Tester</option>
+      <option value="developer">Developer</option>
+      <option value="manager">Manager</option>
+    </select>
+
+    <div style="margin-top: 16px;">
+      <button id="submit-btn" data-testid="submit-btn" type="button">Gửi biểu mẫu</button>
+      <button id="reset-btn" data-testid="reset-btn" type="button" style="background:#64748b;">Đặt lại</button>
+      <button id="counter-btn" data-testid="counter-btn" type="button" style="background:#059669;">Đếm: <span id="count">0</span></button>
+      <button id="icon-btn" data-testid="icon-btn" type="button" style="background:#7c3aed;display:inline-flex;align-items:center;gap:6px;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3 7h7l-5.5 4.5 2 7L12 16l-6.5 4.5 2-7L2 9h7z"/></svg>
+        <span>Nút có Icon</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Nhật ký sự kiện trên trang</h2>
+    <div id="log">Chưa có thao tác nào.</div>
+  </div>
+
+  <div class="spacer">
+    <p id="bottom-marker">Cuối trang kiểm thử (dùng để kiểm tra thao tác cuộn trang).</p>
+  </div>
+
+  <script>
+    let counter = 0;
+    const logEl = document.getElementById('log');
+    const appendLog = (msg) => {
+      const ts = new Date().toLocaleTimeString();
+      if (logEl.textContent === 'Chưa có thao tác nào.') logEl.textContent = '';
+      logEl.textContent += `[${ts}] ${msg}\n`;
+    };
+
+    document.getElementById('submit-btn').addEventListener('click', () => {
+      const name = document.getElementById('username').value;
+      const role = document.getElementById('role').value;
+      appendLog(`Submit: name="${name}", role="${role}"`);
+    });
+
+    document.getElementById('reset-btn').addEventListener('click', () => {
+      document.getElementById('username').value = '';
+      document.getElementById('role').value = '';
+      appendLog('Reset form');
+    });
+
+    document.getElementById('counter-btn').addEventListener('click', () => {
+      counter += 1;
+      document.getElementById('count').textContent = String(counter);
+      appendLog(`Counter incremented to ${counter}`);
+    });
+
+    document.getElementById('icon-btn').addEventListener('click', () => {
+      appendLog('Clicked button with nested SVG + span');
+    });
+  </script>
+</body>
+</html>
